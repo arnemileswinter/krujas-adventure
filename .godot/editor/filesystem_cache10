@@ -1,0 +1,17 @@
+63f7b34db8d8cdea90c76aacccf841ec
+::res://::1759704561
+arrow.svg::CompressedTexture2D::2861567431696880881::1759704243::1759704284::1::::<><><>0<>0<>6a0d923356e51db5e121a41cbaf79aed<>res://.godot/imported/arrow.svg-c69567e338c28a4081cbb6e4b066927b.s3tc.ctex::
+followcamera.gd::GDScript::8215044528422057357::1759693002::0::1::::<>Camera3D<><>0<>0<><>::
+heightmap2.png::CompressedTexture2D::6050934489987584973::1759700105::1759700114::1::::<><><>0<>0<>cda652a443e1873ca0f4fec31e011ec6<>res://.godot/imported/heightmap2.png-41e1c449674801ba277a358db5539366.s3tc.ctex::
+heightmap.png::CompressedTexture2D::5099716855871811613::1759694376::1759694531::1::::<><><>0<>0<>04b30c7cffeb0ab5d54e60c5ed4d9ba1<>res://.godot/imported/heightmap.png-6f48792f8e9cde7ab5c63b4efb0fc57b.s3tc.ctex::
+icon.svg::CompressedTexture2D::8971090724449109543::1759682744::1759682753::1::::<><><>0<>0<>70508403fb1ecd8ebfb022d885d8c8b0<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+main.gd::GDScript::6677728363609570249::1759703903::0::1::::<>Node3D<><>0<>0<><>::
+Main.tscn::PackedScene::3248617002010413737::1759704540::0::1::::<><><>0<>0<><>::uid://bsspnu8osn0ho::::res://models/kruja/Kruja.tscn<>uid://c2e0hfmj5i2p6::::res://main.gd<>uid://dpbot3eepmemv::::res://followcamera.gd<>uid://dn7o53c64f8wy::::res://world.gd<>uid://cewlud224jb78::::res://heightmap.png<>uid://nw0bpfnt71m6::::res://terrain.gdshader<>uid://vi23l458iipc::::res://water.gdshader<>uid://bg1fuky6icwx2::::res://arrow.svg
+terrain.gdshader::Shader::959391784688415919::1759703318::0::1::::<><><>0<>0<><>::
+water.gdshader::Shader::1492170723428855536::1759703200::0::1::::<><><>0<>0<><>::
+world.gd::GDScript::8138682193410414560::1759702812::0::1::::<>StaticBody3D<><>0<>1<><>::
+::res://models/::1759682952
+::res://models/kruja/::1759703791
+kruja.gd::GDScript::6213834996901536417::1759703452::0::1::::<>CharacterBody3D<><>0<>0<><>::
+kruja.glb::PackedScene::1995852331035140286::1759684180::1759684181::1::::<><><>0<>0<>91acfefe71fd9c7eac961843a0543979<>res://.godot/imported/kruja.glb-d25f19578d3c252347f1760a7f72f2db.scn::
+Kruja.tscn::PackedScene::3687913741069259240::1759703791::0::1::::<><><>0<>0<><>::uid://3o2nqd7tpifm::::res://models/kruja/kruja.glb<>uid://cusa7ppquqlo0::::res://models/kruja/kruja.gd
