@@ -24,6 +24,7 @@ func _process(delta: float) -> void:
 				
 				# Perform the raycast
 				var result = space_state.intersect_ray(query)
-				
 				if target_node and result:
 					target_node.global_position = result.position
+					if target_node.has_method("placed"):
+						target_node.call("placed")

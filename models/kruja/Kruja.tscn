@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://bsspnu8osn0ho"]
 
 [ext_resource type="PackedScene" uid="uid://3o2nqd7tpifm" path="res://models/kruja/kruja.glb" id="1_83ee3"]
-[ext_resource type="Script" uid="uid://cusa7ppquqlo0" path="res://models/kruja/kruja.gd" id="1_ghdei"]
+[ext_resource type="Script" uid="uid://cusa7ppquqlo0" path="res://animal/animal.gd" id="1_ghdei"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ghdei"]
 radius = 0.05
@@ -10,8 +10,9 @@ radius = 0.05
 radius = 0.061584473
 height = 0.16607666
 
-[node name="Kruja" type="CharacterBody3D"]
+[node name="Kruja" type="CharacterBody3D" node_paths=PackedStringArray("animation_player")]
 script = ExtResource("1_ghdei")
+animation_player = NodePath("kruja/AnimationPlayer")
 
 [node name="kruja" parent="." instance=ExtResource("1_83ee3")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
@@ -23,3 +24,5 @@ shape = SubResource("SphereShape3D_ghdei")
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="."]
 transform = Transform3D(-1, -8.742278e-08, -3.821371e-15, 0, -4.371139e-08, 1, -8.742278e-08, 1, 4.371139e-08, -6.434911e-08, 0.06068334, 0.13098979)
 shape = SubResource("CapsuleShape3D_ghdei")
+
+[editable path="kruja"]

@@ -4,6 +4,8 @@ extends CharacterBody3D
 @export var arrival_distance : float = 0.5
 @export var rotation_speed : float = 10.0
 
+@export var animation_player : AnimationPlayer
+
 # Water physics parameters
 @export_group("Water Physics")
 @export var water_level : float = 0.0  # Y position of water surface
@@ -13,16 +15,14 @@ extends CharacterBody3D
 @export var bob_frequency : float = 2.0  # How fast to bob
 @export var submerge_depth : float = 0.5  # How deep the character goes before full buoyancy
 
-@onready var animation_player = $kruja/AnimationPlayer
+# Debouncing
+var has_arrived : bool = false
 
 var time_in_water : float = 0.0
 
 func _physics_process(delta: float) -> void:
-	if not target_node:
-		return
-	
 	# Calculate direction and distance to target
-	var target_position = target_node.global_position
+	var target_position = target_node.global_position if target_node else global_position
 	var direction = target_position - global_position
 	var distance = direction.length()
 	
@@ -35,7 +35,16 @@ func _physics_process(delta: float) -> void:
 		animation_player.play("Idle", 1.0)
 		velocity.x = 0
 		velocity.z = 0
+		
+		# Only fire on_arrived once when we first arrive
+		if not has_arrived:
+			has_arrived = true
+			if target_node.has_method("on_arrived"):
+				target_node.call("on_arrived", self)
 	else:
+		# Reset the flag when we leave the arrival zone
+		has_arrived = false
+		
 		animation_player.play("Walk", 1.0)
 		
 		var move_direction = direction.normalized()

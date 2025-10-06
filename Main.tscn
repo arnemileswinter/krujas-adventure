@@ -1,13 +1,16 @@
-[gd_scene load_steps=34 format=3 uid="uid://bmjwin8t2vgtt"]
+[gd_scene load_steps=37 format=3 uid="uid://bmjwin8t2vgtt"]
 
 [ext_resource type="PackedScene" uid="uid://bsspnu8osn0ho" path="res://models/kruja/Kruja.tscn" id="1_glv2v"]
 [ext_resource type="Script" uid="uid://c2e0hfmj5i2p6" path="res://main.gd" id="1_uu6xs"]
+[ext_resource type="PackedScene" uid="uid://hoylu1hqhnt5" path="res://models/rhino/Rhino.tscn" id="2_03owx"]
 [ext_resource type="Script" uid="uid://dpbot3eepmemv" path="res://followcamera.gd" id="2_r0du0"]
+[ext_resource type="Script" uid="uid://bxhn4flugmo0g" path="res://kruja_target.gd" id="3_20pc6"]
 [ext_resource type="Script" uid="uid://dn7o53c64f8wy" path="res://world.gd" id="4_cm0pq"]
 [ext_resource type="Texture2D" uid="uid://cewlud224jb78" path="res://heightmap.png" id="5_fos0i"]
 [ext_resource type="Shader" uid="uid://nw0bpfnt71m6" path="res://terrain.gdshader" id="6_3dxm6"]
 [ext_resource type="Shader" uid="uid://vi23l458iipc" path="res://water.gdshader" id="7_lgr22"]
 [ext_resource type="Texture2D" uid="uid://bg1fuky6icwx2" path="res://arrow.svg" id="8_trn2v"]
+[ext_resource type="Script" uid="uid://b8poo7884rf0y" path="res://wandering_target.gd" id="10_wkp8b"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_03owx"]
 transparency = 1
@@ -20,6 +23,16 @@ billboard_keep_scale = true
 material = SubResource("StandardMaterial3D_03owx")
 size = Vector2(0.2, 0.2)
 orientation = 2
+
+[sub_resource type="Animation" id="Animation_03owx"]
+length = 0.001
+tracks/0/type = "scale_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 1, 1, 1)
 
 [sub_resource type="Animation" id="Animation_trn2v"]
 resource_name = "bounce"
@@ -38,16 +51,6 @@ tracks/1/path = NodePath("MeshInstance3D")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = PackedFloat32Array(0, 1, 0, 0.07674128, 0, 0.5, 1, 0, 0.03729731, 0, 1, 1, 0, 0.07674128, 0)
-
-[sub_resource type="Animation" id="Animation_03owx"]
-length = 0.001
-tracks/0/type = "scale_3d"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("MeshInstance3D")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = PackedFloat32Array(0, 1, 1, 1, 1)
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_03owx"]
 _data = {
@@ -119,7 +122,7 @@ render_priority = 0
 shader = ExtResource("7_lgr22")
 shader_parameter/water_shallow = Color(0, 0.8, 0.9, 0.8)
 shader_parameter/water_deep = Color(0, 0.2, 0.4, 0.95)
-shader_parameter/water_clarity = 3.0
+shader_parameter/virtual_depth_scale = 3.0
 shader_parameter/wave_speed = 0.88800004218
 shader_parameter/wave_height = 0.3150000149625
 shader_parameter/wave_frequency = 2.0
@@ -128,7 +131,7 @@ shader_parameter/wave_chaos = 1.494000070965
 shader_parameter/foam_color = Color(1, 1, 1, 1)
 shader_parameter/foam_amount = 0.3
 shader_parameter/foam_cutoff = 0.5
-shader_parameter/foam_depth = 0.8
+shader_parameter/foam_nearness = 5.0
 shader_parameter/foam_noise_scale = 2.438000115805
 shader_parameter/roughness = 0.02
 shader_parameter/metallic = 0.382000018145
@@ -161,30 +164,59 @@ ambient_light_color = Color(0.78775924, 0.78775924, 0.78775924, 1)
 
 [node name="Main" type="Node3D" node_paths=PackedStringArray("target_node")]
 script = ExtResource("1_uu6xs")
-target_node = NodePath("KrujaTarget")
+target_node = NodePath("Player/KrujaTarget")
 
-[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("target")]
-transform = Transform3D(0.70710665, -0.5072851, 0.49260736, -1.7763568e-14, 0.6966519, 0.71740943, -0.7071069, -0.507285, 0.49260718, 3.9949684, 4.8807783, 9.096949)
+[node name="Player" type="Node" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="Player" node_paths=PackedStringArray("target")]
+transform = Transform3D(0.70710665, -0.5072851, 0.49260736, -1.7763568e-14, 0.6966519, 0.71740943, -0.7071069, -0.507285, 0.49260718, 5.261547, 2.085601, 8.61355)
 script = ExtResource("2_r0du0")
 target = NodePath("../Kruja")
 
-[node name="KrujaTarget" type="Node3D" parent="."]
+[node name="KrujaTarget" type="Node3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8148434, -2.5205326, 0)
+script = ExtResource("3_20pc6")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="KrujaTarget"]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.056072954, 0)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player/KrujaTarget"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 mesh = SubResource("PlaneMesh_lgr22")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="KrujaTarget"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player/KrujaTarget"]
 libraries = {
 &"": SubResource("AnimationLibrary_03owx")
 }
 autoplay = "bounce"
 
-[node name="Kruja" parent="." node_paths=PackedStringArray("target_node") instance=ExtResource("1_glv2v")]
-transform = Transform3D(0.70710665, 0, 0.7071069, 0, 1, 0, -0.7071069, 0, 0.70710665, 2.7366133, 3.2668295, 7.8385935)
+[node name="Kruja" parent="Player" node_paths=PackedStringArray("target_node") instance=ExtResource("1_glv2v")]
+transform = Transform3D(0.70710665, 0, 0.7071069, 0, 1, 0, -0.7071069, 0, 0.70710665, 4.5514565, 0.746297, 7.8385935)
 target_node = NodePath("../KrujaTarget")
+arrival_distance = 0.1
 water_level = -0.5
+
+[node name="RhinoFamily" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10.439798)
+
+[node name="WanderingTarget" type="Node3D" parent="RhinoFamily"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48837173, 1.3188229, 0.17173767)
+script = ExtResource("10_wkp8b")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="RhinoFamily/WanderingTarget"]
+visible = false
+
+[node name="Rhino" parent="RhinoFamily" node_paths=PackedStringArray("target_node") instance=ExtResource("2_03owx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.77148676, 0.9591881, -1.0353508)
+target_node = NodePath("../WanderingTarget")
+speed = 0.25
+arrival_distance = 2.0
+rotation_speed = 1.0
+
+[node name="BabyRhino" parent="RhinoFamily" node_paths=PackedStringArray("target_node") instance=ExtResource("2_03owx")]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0.77148676, 1.1562923, -2.023159)
+target_node = NodePath("../Rhino")
+speed = 0.25
+arrival_distance = 0.6
+rotation_speed = 8.0
 
 [node name="World" type="StaticBody3D" parent="."]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, -0.5, 0)

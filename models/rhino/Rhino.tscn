@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://hoylu1hqhnt5"]
+
+[ext_resource type="Script" uid="uid://cusa7ppquqlo0" path="res://animal/animal.gd" id="1_s8hat"]
+[ext_resource type="PackedScene" uid="uid://celkhj83m00ou" path="res://models/rhino/rhino.glb" id="2_846w1"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_846w1"]
+radius = 0.1899414
+height = 0.78045654
+
+[node name="Rhino" type="CharacterBody3D" node_paths=PackedStringArray("animation_player")]
+script = ExtResource("1_s8hat")
+animation_player = NodePath("rhino/AnimationPlayer")
+
+[node name="rhino" parent="." instance=ExtResource("2_846w1")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 3.8298156e-09, 0, -0.08761597)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(-1, -8.742278e-08, -3.821371e-15, 0, -4.371139e-08, 1, -8.742278e-08, 1, 4.371139e-08, -3.8298156e-09, 0.19031161, 0)
+shape = SubResource("CapsuleShape3D_846w1")
+
+[editable path="rhino"]
