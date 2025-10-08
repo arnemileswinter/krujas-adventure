@@ -2,14 +2,12 @@ extends Node3D
 
 var towards : Vector3
 var acc = 0.0
-var space_state : PhysicsDirectSpaceState3D
-
-func _ready():
-	space_state = get_world_3d().direct_space_state
 
 func _physics_process(delta: float) -> void:
 	acc += delta
 	while acc >= 1.0:
+		var space_state = get_world_3d().direct_space_state
+
 		# Generate random direction
 		towards = Vector3.RIGHT.rotated(Vector3.UP, randf() * 2 * PI) * (randf() * 5.0)
 		
@@ -25,6 +23,5 @@ func _physics_process(delta: float) -> void:
 		# If we hit something, place the object at the collision point
 		if result:
 			self.global_position = result.position
-			print("wandering target hit")
 		
 		acc -= 1.0

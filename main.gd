@@ -2,7 +2,7 @@ extends Node3D
 
 @export var target_node : Node3D
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		var camera = get_viewport().get_camera_3d()
 		if camera:

@@ -6,6 +6,13 @@ uniform sampler2D grass; // flat land above 0
 uniform sampler2D dirt;  // sloped land above 0
 uniform sampler2D rock;  // very sloped land
 uniform sampler2D snow;  // flat land above 5
+
+uniform float scale_sand = 1.0;
+uniform float scale_grass = 1.0;
+uniform float scale_dirt = 1.0;
+uniform float scale_rock = 1.0;
+uniform float scale_snow = 1.0;
+
 // Height range
 uniform float height_min = 0.0;
 uniform float height_max = 10.0;
@@ -22,6 +29,7 @@ const float VERY_STEEP_FULL = 0.5;        // Fully rock (was 0.3)
 const float NORMAL_CALC_SCALE = 2.0;
 varying vec3 world_normal;
 varying float world_height;
+
 void vertex() {
 	float h = texture(heightmap, UV).r;
 	VERTEX.y = mix(height_min, height_max, h);
@@ -43,11 +51,11 @@ void vertex() {
 }
 void fragment() {
 	// Sample textures with configurable tiling
-	vec3 sand_color = texture(sand, UV).rgb;
-	vec3 grass_color = texture(grass, UV).rgb;
-	vec3 dirt_color = texture(dirt, UV).rgb;
-	vec3 rock_color = texture(rock, UV).rgb;
-	vec3 snow_color = texture(snow, UV).rgb;
+	vec3 sand_color = texture(sand, UV * scale_sand).rgb;
+	vec3 grass_color = texture(grass, UV * scale_grass).rgb;
+	vec3 dirt_color = texture(dirt, UV * scale_dirt).rgb;
+	vec3 rock_color = texture(rock, UV * scale_rock).rgb;
+	vec3 snow_color = texture(snow, UV * scale_snow).rgb;
 	float slope = world_normal.y;
 	// Constants for sand-grass transition
 	const float SAND_GRASS_BLEND_RANGE = 0.5; // Transition zone width

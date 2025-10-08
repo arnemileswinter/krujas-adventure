@@ -17,6 +17,11 @@ animation_player = NodePath("kruja/AnimationPlayer")
 [node name="kruja" parent="." instance=ExtResource("1_83ee3")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
 
+[node name="Skeleton3D" parent="kruja/Armature" index="1"]
+bones/3/rotation = Quaternion(0, 0, -0.0049372055, 0.9999879)
+bones/4/rotation = Quaternion(0, 0, 0.004975915, 0.9999876)
+bones/6/rotation = Quaternion(0.09853765, -1.9375987e-07, -1.9186016e-08, 0.99513334)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1.0691131e-08, 0.04699336, 0.050675206)
 shape = SubResource("SphereShape3D_ghdei")

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://mgi07nnwqtgq"
+path="res://.godot/imported/Safari Dreams.mp3-d3ff74632da013f2aa2f891642b03e2f.mp3str"
+
+[deps]
+
+source_file="res://Safari Dreams.mp3"
+dest_files=["res://.godot/imported/Safari Dreams.mp3-d3ff74632da013f2aa2f891642b03e2f.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
